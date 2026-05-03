@@ -39,9 +39,9 @@ export function ModeEventOverlay({ engine }: Props) {
         const age = now - switchEvent.createdAt;
         const opacity = Math.max(0, 1 - age / SWITCH_BANNER_MS);
         return (
-          <div className="absolute top-4 left-0 right-0 z-30 flex justify-center pointer-events-none">
+          <div className="absolute top-32 left-0 right-0 z-30 flex justify-center pointer-events-none">
             <div
-              className="panel-glass px-5 py-2 rounded-xl font-display text-base font-black animate-slide-in"
+              className="panel-glass px-8 py-4 rounded-xl font-display text-3xl font-black animate-slide-in"
               style={{
                 color: switchEvent.color,
                 boxShadow: `0 0 24px ${switchEvent.color}80`,
@@ -57,14 +57,14 @@ export function ModeEventOverlay({ engine }: Props) {
       })()}
 
       {/* Live event chip stack — top center */}
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 pointer-events-none">
+      <div className="absolute top-56 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-none">
         {liveChips.map((e) => {
           const age = now - e.createdAt;
           const opacity = Math.max(0, 1 - age / 2500);
           return (
             <div
               key={e.id}
-              className="panel-glass rounded-full px-3 py-1 font-display text-xs font-bold animate-slide-in"
+              className="panel-glass rounded-full px-5 py-2 font-display text-xl font-bold animate-slide-in"
               style={{
                 color: e.color,
                 borderColor: e.color,
