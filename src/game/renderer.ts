@@ -110,8 +110,8 @@ export function useArenaRenderer({ engine, canvas }: { engine: GameEngine; canva
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, ARENA_DIMENSIONS.width, ARENA_DIMENSIONS.height);
 
-      // Perspective grid floor
-      drawGrid(ctx);
+      // Perspective grid floor (disabled — plain gradient background)
+      // drawGrid(ctx);
 
       // Mode-specific stage elements (also visible while paused so the arena
       // outline doesn't disappear behind the pause overlay).
