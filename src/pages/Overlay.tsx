@@ -77,10 +77,13 @@ export default function Overlay() {
       const raw = localStorage.getItem(`arena.settings.${userId}`);
       if (raw) initial = { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
     } catch {}
-    hydrateSettingsForUser(userId, initial).then((hydrated) => {
-      setSettings(hydrated);
-      eng.updateSettings(hydrated);
-    });
+    // Apply server-resolved layout + user game settings (works even when not signed in).
+    if (resolved?.layout && Object.keys(resolved.layout).length > 0) {
+      initial = { ...initial, layout: resolved.layout };
+    }
+    const userGameSettings = fromUserGameSettingsRow(resolved?.ugs);
+    initial = { ...initial, userGameSettings };
+    setSettings(initial);
 
     const eng = new GameEngine(initial);
     setMuted(!initial.audio);
