@@ -36,6 +36,7 @@ export default function Overlay() {
   const [status, setStatus] = useState<"loading" | "ok" | "denied" | "notfound">("loading");
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [userId, setUserId] = useState<string | null>(null);
+  const [resolved, setResolved] = useState<{ ugs: any; layout: any; theme: ThemeId | null } | null>(null);
   const [engine, setEngine] = useState<GameEngine | null>(null);
   const busRef = useRef<OverlayBus | null>(null);
   const settingsBcRef = useRef<BroadcastChannel | null>(null);
@@ -44,7 +45,6 @@ export default function Overlay() {
 
   useEffect(() => {
     document.body.classList.add("app-locked");
-    applyTheme(loadTheme());
     return () => document.body.classList.remove("app-locked");
   }, []);
 
@@ -57,6 +57,13 @@ export default function Overlay() {
         const d = data as any;
         if (!d.found) return setStatus("notfound");
         setUserId(d.user_id);
+        const ugs = d.user_game_settings ?? null;
+        setResolved({
+          ugs,
+          layout: ugs?.layout ?? null,
+          theme: (ugs?.theme as ThemeId) ?? null,
+        });
+        applyTheme((ugs?.theme as ThemeId) ?? loadTheme());
         if (!d.has_access) return setStatus("denied");
         setStatus("ok");
       });
