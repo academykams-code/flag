@@ -395,6 +395,51 @@ export type Database = {
         }
         Relationships: []
       }
+      user_chat_connections: {
+        Row: {
+          chat_fallback: boolean
+          created_at: string
+          se_channel_id: string
+          se_token: string
+          streamelements_active: boolean
+          twitch_active: boolean
+          twitch_channel: string
+          updated_at: string
+          user_id: string
+          youtube_active: boolean
+          yt_api_key: string
+          yt_video_id: string
+        }
+        Insert: {
+          chat_fallback?: boolean
+          created_at?: string
+          se_channel_id?: string
+          se_token?: string
+          streamelements_active?: boolean
+          twitch_active?: boolean
+          twitch_channel?: string
+          updated_at?: string
+          user_id: string
+          youtube_active?: boolean
+          yt_api_key?: string
+          yt_video_id?: string
+        }
+        Update: {
+          chat_fallback?: boolean
+          created_at?: string
+          se_channel_id?: string
+          se_token?: string
+          streamelements_active?: boolean
+          twitch_active?: boolean
+          twitch_channel?: string
+          updated_at?: string
+          user_id?: string
+          youtube_active?: boolean
+          yt_api_key?: string
+          yt_video_id?: string
+        }
+        Relationships: []
+      }
       user_game_settings: {
         Row: {
           blocked_commands: string[]
