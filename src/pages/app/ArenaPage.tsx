@@ -14,7 +14,8 @@ import { ControlPanel } from "@/components/arena/ControlPanel";
 import { ManualChatBlock } from "@/components/arena/ManualChatBlock";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
 import { Paywall } from "./Paywall";
-import { hydrateSettingsForUser } from "@/lib/gameSettings";
+import { hydrateSettingsForUser, loadLayoutAndTheme, saveLayout, saveTheme } from "@/lib/gameSettings";
+import { applyTheme, type ThemeId } from "@/lib/themes";
 
 const DEFAULT_SETTINGS: Settings = {
   audio: true,
