@@ -10,7 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { applyTheme, loadTheme, type ThemeId } from "@/lib/themes";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
 import { Loader2, Lock, ZoomIn, ZoomOut, Maximize2, Unlock } from "lucide-react";
-import { hydrateSettingsForUser } from "@/lib/gameSettings";
+import { fromUserGameSettingsRow } from "@/game/userSettings";
 
 const DEFAULT_SETTINGS: Settings = {
   audio: true,
