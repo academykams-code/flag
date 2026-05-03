@@ -13,6 +13,7 @@ import { startYouTubePoller, stopYouTubePoller } from "@/game/youtube";
 import { startStreamElementsPoller, stopStreamElementsPoller } from "@/game/streamelements";
 import { startTwitchPoller, stopTwitchPoller } from "@/game/twitch";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
+import { supabase } from "@/integrations/supabase/client";
 
 export type ChatSourceId = "youtube" | "twitch" | "streamelements";
 export type ChatStatus = "idle" | "connecting" | "live" | "error" | "stopped";
@@ -52,6 +53,7 @@ let overlayToken: string | null = null;
 let bus: OverlayBus | null = null;
 let channel: BroadcastChannel | null = null;
 let bootstrapped = false;
+let currentUserId: string | null = null;
 
 function safeGet(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
@@ -68,6 +70,7 @@ export function loadConfig(): ChatConfig {
 
 export function saveConfig(cfg: ChatConfig) {
   safeSet(CFG_KEY, JSON.stringify(cfg));
+  void syncConfigToServer(cfg);
 }
 
 function loadActive(): ActiveMap {
@@ -79,6 +82,7 @@ function loadActive(): ActiveMap {
 
 function saveActive(map: ActiveMap) {
   safeSet(ACTIVE_KEY, JSON.stringify(map));
+  void syncActiveToServer(map);
 }
 
 function setActive(source: ChatSourceId, value: boolean) {
@@ -86,6 +90,76 @@ function setActive(source: ChatSourceId, value: boolean) {
   map[source] = value;
   saveActive(map);
 }
+
+// ---- Server sync (cross-device) ----
+
+function rowToConfig(row: any): ChatConfig {
+  return {
+    ytVideoId: row.yt_video_id ?? "",
+    ytApiKey: row.yt_api_key ?? "",
+    seChannelId: row.se_channel_id ?? "",
+    seToken: row.se_token ?? "",
+    twitchChannel: row.twitch_channel ?? "",
+    chatFallback: row.chat_fallback ?? true,
+  };
+}
+function rowToActive(row: any): ActiveMap {
+  return {
+    youtube: !!row.youtube_active,
+    twitch: !!row.twitch_active,
+    streamelements: !!row.streamelements_active,
+  };
+}
+
+async function syncConfigToServer(cfg: ChatConfig) {
+  if (!currentUserId) return;
+  await supabase.from("user_chat_connections").upsert({
+    user_id: currentUserId,
+    yt_video_id: cfg.ytVideoId,
+    yt_api_key: cfg.ytApiKey,
+    se_channel_id: cfg.seChannelId,
+    se_token: cfg.seToken,
+    twitch_channel: cfg.twitchChannel,
+    chat_fallback: cfg.chatFallback,
+  }, { onConflict: "user_id" });
+}
+
+async function syncActiveToServer(map: ActiveMap) {
+  if (!currentUserId) return;
+  await supabase.from("user_chat_connections").upsert({
+    user_id: currentUserId,
+    youtube_active: map.youtube,
+    twitch_active: map.twitch,
+    streamelements_active: map.streamelements,
+  }, { onConflict: "user_id" });
+}
+
+export async function hydrateFromServer(userId: string) {
+  currentUserId = userId;
+  const { data } = await supabase
+    .from("user_chat_connections")
+    .select("*")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!data) {
+    // First time: push whatever is in localStorage so it migrates.
+    const cfg = loadConfig();
+    const active = loadActive();
+    await syncConfigToServer(cfg);
+    await syncActiveToServer(active);
+    return;
+  }
+  const cfg = rowToConfig(data);
+  const active = rowToActive(data);
+  safeSet(CFG_KEY, JSON.stringify(cfg));
+  safeSet(ACTIVE_KEY, JSON.stringify(active));
+  // Reconcile pollers with server state.
+  if (active.youtube) connectYouTube(cfg); else if (getStatus("youtube") === "live") disconnect("youtube");
+  if (active.twitch) connectTwitch(cfg); else if (getStatus("twitch") === "live") disconnect("twitch");
+  if (active.streamelements) connectStreamElements(cfg); else if (getStatus("streamelements") === "live") disconnect("streamelements");
+  notify();
+}
+
 
 export function subscribe(cb: () => void) {
   listeners.add(cb);

@@ -21,6 +21,7 @@ import {
   disconnect,
   getError,
   getStatus,
+  hydrateFromServer,
   loadConfig,
   saveConfig,
   setOverlayToken,
@@ -50,8 +51,10 @@ export default function ChatConnectPage() {
   useEffect(() => {
     if (!user) return;
     getAccessForUser(user.id).then(setAccess);
-    setCfg(loadConfig());
     let cancelled = false;
+    hydrateFromServer(user.id).then(() => {
+      if (!cancelled) setCfg(loadConfig());
+    });
     supabase
       .from("profiles")
       .select("overlay_token")
