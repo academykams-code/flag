@@ -13,6 +13,7 @@ import { startYouTubePoller, stopYouTubePoller } from "@/game/youtube";
 import { startStreamElementsPoller, stopStreamElementsPoller } from "@/game/streamelements";
 import { startTwitchPoller, stopTwitchPoller } from "@/game/twitch";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
+import { supabase } from "@/integrations/supabase/client";
 
 export type ChatSourceId = "youtube" | "twitch" | "streamelements";
 export type ChatStatus = "idle" | "connecting" | "live" | "error" | "stopped";
