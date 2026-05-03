@@ -275,4 +275,47 @@ export const sfx = {
   modeRoulette() {
     for (let i = 0; i < 6; i++) setTimeout(() => blip(400 + i * 80, 0.05, "square", 0.03), i * 80);
   },
+  /**
+   * Bounce off a static surface (wall/floor). Sine wave with a quick pitch
+   * ramp-down for a "rubbery boing" feel. Pass impact intensity 0..1+.
+   */
+  bounce(intensity = 1) {
+    if (muted) return;
+    const c = getCtx();
+    if (!c) return;
+    const i = Math.max(0.1, Math.min(2, intensity));
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    const baseFreq = 150 + i * 50;
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(baseFreq * 1.5, c.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq, c.currentTime + 0.1);
+    g.gain.setValueAtTime(0.06 * i, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.15);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start();
+    osc.stop(c.currentTime + 0.15);
+  },
+  /**
+   * Two active objects colliding. Low square "thud" body plus a sharp
+   * high-frequency click for the point of impact.
+   */
+  collide(intensity = 1) {
+    if (muted) return;
+    const c = getCtx();
+    if (!c) return;
+    const i = Math.max(0.1, Math.min(2, intensity));
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(100 + i * 20, c.currentTime);
+    g.gain.setValueAtTime(0.04 * i, c.currentTime);
+    g.gain.linearRampToValueAtTime(0, c.currentTime + 0.08);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start();
+    osc.stop(c.currentTime + 0.08);
+    blip(1200 * i, 0.02, "sine", 0.03);
+  },
 };
