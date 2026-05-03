@@ -448,10 +448,12 @@ export type Database = {
           created_at: string
           hit_sound: string
           hit_sound_url: string | null
+          layout: Json
           ring_bounce_sound_url: string | null
           spam_duplicate_window_seconds: number
           spam_filter_enabled: boolean
           spam_min_message_interval_seconds: number
+          theme: string
           updated_at: string
           user_id: string
           win_sound: string
@@ -464,10 +466,12 @@ export type Database = {
           created_at?: string
           hit_sound?: string
           hit_sound_url?: string | null
+          layout?: Json
           ring_bounce_sound_url?: string | null
           spam_duplicate_window_seconds?: number
           spam_filter_enabled?: boolean
           spam_min_message_interval_seconds?: number
+          theme?: string
           updated_at?: string
           user_id: string
           win_sound?: string
@@ -480,10 +484,12 @@ export type Database = {
           created_at?: string
           hit_sound?: string
           hit_sound_url?: string | null
+          layout?: Json
           ring_bounce_sound_url?: string | null
           spam_duplicate_window_seconds?: number
           spam_filter_enabled?: boolean
           spam_min_message_interval_seconds?: number
+          theme?: string
           updated_at?: string
           user_id?: string
           win_sound?: string
