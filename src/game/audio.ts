@@ -283,6 +283,7 @@ export const sfx = {
     if (muted) return;
     const c = getCtx();
     if (!c) return;
+    if (!canPlay("bounce", intensity)) return;
     const i = Math.max(0.1, Math.min(2, intensity));
     const osc = c.createOscillator();
     const g = c.createGain();
