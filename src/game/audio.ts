@@ -184,6 +184,28 @@ export function speakWinner(username: string) {
   }
 }
 
+// Per-channel rate limiter to prevent audio stacking during rapid impacts.
+// Allows quick successive plays but caps how many fire within a short window,
+// and enforces a tiny cooldown so two events in the same frame don't double up.
+const playHistory: Record<string, number[]> = {};
+const lastPlay: Record<string, number> = {};
+const LIMITER_WINDOW_MS = 120;
+const LIMITER_MAX_IN_WINDOW = 3;
+const LIMITER_MIN_GAP_MS = 18;
+function canPlay(channel: string, intensity = 1): boolean {
+  const now = (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const last = lastPlay[channel] ?? 0;
+  // Strong impacts can bypass the min-gap to stay responsive.
+  const minGap = intensity > 1.2 ? LIMITER_MIN_GAP_MS * 0.5 : LIMITER_MIN_GAP_MS;
+  if (now - last < minGap) return false;
+  const hist = (playHistory[channel] ||= []);
+  while (hist.length && now - hist[0] > LIMITER_WINDOW_MS) hist.shift();
+  if (hist.length >= LIMITER_MAX_IN_WINDOW) return false;
+  hist.push(now);
+  lastPlay[channel] = now;
+  return true;
+}
+
 function blip(freq: number, duration = 0.08, type: OscillatorType = "square", gain = 0.05) {
   if (muted) return;
   const c = getCtx();
@@ -283,6 +305,7 @@ export const sfx = {
     if (muted) return;
     const c = getCtx();
     if (!c) return;
+    if (!canPlay("bounce", intensity)) return;
     const i = Math.max(0.1, Math.min(2, intensity));
     const osc = c.createOscillator();
     const g = c.createGain();
@@ -305,6 +328,7 @@ export const sfx = {
     if (muted) return;
     const c = getCtx();
     if (!c) return;
+    if (!canPlay("collide", intensity)) return;
     const i = Math.max(0.1, Math.min(2, intensity));
     const osc = c.createOscillator();
     const g = c.createGain();
