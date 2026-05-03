@@ -21,6 +21,7 @@ import {
   disconnect,
   getError,
   getStatus,
+  hydrateFromServer,
   loadConfig,
   saveConfig,
   setOverlayToken,
