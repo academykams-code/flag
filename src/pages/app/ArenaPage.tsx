@@ -14,7 +14,8 @@ import { ControlPanel } from "@/components/arena/ControlPanel";
 import { ManualChatBlock } from "@/components/arena/ManualChatBlock";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
 import { Paywall } from "./Paywall";
-import { hydrateSettingsForUser } from "@/lib/gameSettings";
+import { hydrateSettingsForUser, loadLayoutAndTheme, saveLayout, saveTheme } from "@/lib/gameSettings";
+import { applyTheme, type ThemeId } from "@/lib/themes";
 
 const DEFAULT_SETTINGS: Settings = {
   audio: true,
@@ -61,16 +62,25 @@ export default function ArenaPage() {
   const [engineReady, setEngineReady] = useState(false);
   const [editMode, setEditMode] = useState(false);
 
+  const [serverTheme, setServerTheme] = useState<ThemeId | undefined>(undefined);
+
   useEffect(() => {
     const load = async () => {
       if (!user) return;
-      const [{ data: prof }, acc, hydrated] = await Promise.all([
+      const [{ data: prof }, acc, hydrated, lt] = await Promise.all([
         supabase.from("profiles").select("overlay_token").eq("id", user.id).maybeSingle(),
         getAccessForUser(user.id),
         hydrateSettingsForUser(user.id, initial),
+        loadLayoutAndTheme(user.id),
       ]);
       setToken(prof?.overlay_token ?? null);
-      setSettings(hydrated);
+      const next = { ...hydrated };
+      if (lt.layout && Object.keys(lt.layout).length > 0) next.layout = lt.layout;
+      setSettings(next);
+      if (lt.theme) {
+        applyTheme(lt.theme);
+        setServerTheme(lt.theme);
+      }
       setAccess(acc);
       setLoading(false);
     };
@@ -160,6 +170,20 @@ export default function ArenaPage() {
     settingsChannelRef.current?.postMessage(settings);
     busRef.current?.send("settings", settings);
   }, [settings, user?.id]);
+
+  // Persist layout to server (debounced) so it follows the user across devices.
+  const lastSavedLayoutRef = useRef<string>("");
+  useEffect(() => {
+    if (!user) return;
+    const layout = settings.layout ?? {};
+    const serialized = JSON.stringify(layout);
+    if (serialized === lastSavedLayoutRef.current) return;
+    const t = window.setTimeout(() => {
+      lastSavedLayoutRef.current = serialized;
+      void saveLayout(user.id, layout);
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [settings.layout, user?.id]);
 
   const url = token ? `${window.location.origin}/overlay/${token}` : "";
   const previewUrl = token ? `${url}${editMode ? "?edit=1" : ""}` : "";
@@ -268,9 +292,12 @@ export default function ArenaPage() {
                 // preview iframe (once per channel) and cancel themselves out.
                 busRef.current?.send("command", { cmd });
               }}
+              theme={serverTheme}
               onThemeChange={(id) => {
+                setServerTheme(id);
                 themeChannelRef.current?.postMessage(id);
                 busRef.current?.send("theme", { id });
+                if (user) void saveTheme(user.id, id);
               }}
             />
           </div>
