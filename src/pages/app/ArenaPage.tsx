@@ -292,9 +292,12 @@ export default function ArenaPage() {
                 // preview iframe (once per channel) and cancel themselves out.
                 busRef.current?.send("command", { cmd });
               }}
+              theme={serverTheme}
               onThemeChange={(id) => {
+                setServerTheme(id);
                 themeChannelRef.current?.postMessage(id);
                 busRef.current?.send("theme", { id });
+                if (user) void saveTheme(user.id, id);
               }}
             />
           </div>
