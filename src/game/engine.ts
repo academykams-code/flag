@@ -934,8 +934,10 @@ export class GameEngine {
         });
         const impactStrength = Math.abs(dot);
         if (impactStrength > 1.5) {
-          // Custom hit sample for wall bounces
-          sfx.wallHit(Math.min(1, impactStrength / 8));
+          const intensity = Math.min(1, impactStrength / 8);
+          // Custom hit sample for wall bounces (with synth bounce overlay)
+          sfx.wallHit(intensity);
+          sfx.bounce(intensity);
         }
         if (impactStrength > 3 && Math.random() < 0.4) {
           this.effects.push({
@@ -1219,6 +1221,7 @@ export class GameEngine {
         const my = (pair.bodyA.position.y + pair.bodyB.position.y) / 2;
         this.effects.push({ kind: "impact", x: mx, y: my, startedAt: now, duration: 300, color: "hsl(0 90% 65%)" });
         if (Math.random() < 0.5) sfx.hit();
+        sfx.collide(Math.min(1.5, relSp / 8));
       }
     }
   }
