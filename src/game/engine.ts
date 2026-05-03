@@ -1221,6 +1221,7 @@ export class GameEngine {
         const my = (pair.bodyA.position.y + pair.bodyB.position.y) / 2;
         this.effects.push({ kind: "impact", x: mx, y: my, startedAt: now, duration: 300, color: "hsl(0 90% 65%)" });
         if (Math.random() < 0.5) sfx.hit();
+        sfx.collide(Math.min(1.5, relSp / 8));
       }
     }
   }
