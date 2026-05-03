@@ -306,6 +306,7 @@ export const sfx = {
     if (muted) return;
     const c = getCtx();
     if (!c) return;
+    if (!canPlay("collide", intensity)) return;
     const i = Math.max(0.1, Math.min(2, intensity));
     const osc = c.createOscillator();
     const g = c.createGain();
