@@ -29,12 +29,21 @@ interface ControlPanelProps {
   onSettingsChange: (s: Settings) => void;
   onCommand?: (cmd: "pause" | "skip" | "reset" | "shift" | "resetChampions") => void;
   onThemeChange?: (id: ThemeId) => void;
+  theme?: ThemeId;
 }
 
-export function ControlPanel({ engine, settings, onSettingsChange, onCommand, onThemeChange }: ControlPanelProps) {
+export function ControlPanel({ engine, settings, onSettingsChange, onCommand, onThemeChange, theme: themeProp }: ControlPanelProps) {
   const [open, setOpen] = useState(true);
   const [, force] = useState(0);
-  const [theme, setTheme] = useState<ThemeId>(() => loadTheme());
+  const [theme, setTheme] = useState<ThemeId>(() => themeProp ?? loadTheme());
+
+  useEffect(() => {
+    if (themeProp && themeProp !== theme) {
+      setTheme(themeProp);
+      applyTheme(themeProp);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [themeProp]);
 
   const changeTheme = (id: ThemeId) => {
     setTheme(id);
