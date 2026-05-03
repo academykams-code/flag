@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { Settings, UserGameSettings } from "@/game/types";
+import type { LayoutMap, Settings, UserGameSettings } from "@/game/types";
 import { DEFAULT_USER_GAME_SETTINGS, fromUserGameSettingsRow } from "@/game/userSettings";
+import type { ThemeId } from "@/lib/themes";
 
 export async function loadUserGameSettings(userId: string): Promise<UserGameSettings> {
   const { data } = await supabase
@@ -14,4 +15,30 @@ export async function loadUserGameSettings(userId: string): Promise<UserGameSett
 export async function hydrateSettingsForUser(userId: string, settings: Settings): Promise<Settings> {
   const userGameSettings = await loadUserGameSettings(userId).catch(() => DEFAULT_USER_GAME_SETTINGS);
   return { ...settings, userGameSettings };
+}
+
+export async function loadLayoutAndTheme(
+  userId: string,
+): Promise<{ layout: LayoutMap | null; theme: ThemeId | null }> {
+  const { data } = await supabase
+    .from("user_game_settings")
+    .select("layout,theme")
+    .eq("user_id", userId)
+    .maybeSingle();
+  return {
+    layout: (data?.layout as LayoutMap | undefined) ?? null,
+    theme: (data?.theme as ThemeId | undefined) ?? null,
+  };
+}
+
+export async function saveLayout(userId: string, layout: LayoutMap) {
+  await supabase
+    .from("user_game_settings")
+    .upsert({ user_id: userId, layout: layout as any }, { onConflict: "user_id" });
+}
+
+export async function saveTheme(userId: string, theme: ThemeId) {
+  await supabase
+    .from("user_game_settings")
+    .upsert({ user_id: userId, theme }, { onConflict: "user_id" });
 }
