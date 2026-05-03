@@ -62,16 +62,25 @@ export default function ArenaPage() {
   const [engineReady, setEngineReady] = useState(false);
   const [editMode, setEditMode] = useState(false);
 
+  const [serverTheme, setServerTheme] = useState<ThemeId | undefined>(undefined);
+
   useEffect(() => {
     const load = async () => {
       if (!user) return;
-      const [{ data: prof }, acc, hydrated] = await Promise.all([
+      const [{ data: prof }, acc, hydrated, lt] = await Promise.all([
         supabase.from("profiles").select("overlay_token").eq("id", user.id).maybeSingle(),
         getAccessForUser(user.id),
         hydrateSettingsForUser(user.id, initial),
+        loadLayoutAndTheme(user.id),
       ]);
       setToken(prof?.overlay_token ?? null);
-      setSettings(hydrated);
+      const next = { ...hydrated };
+      if (lt.layout && Object.keys(lt.layout).length > 0) next.layout = lt.layout;
+      setSettings(next);
+      if (lt.theme) {
+        applyTheme(lt.theme);
+        setServerTheme(lt.theme);
+      }
       setAccess(acc);
       setLoading(false);
     };
