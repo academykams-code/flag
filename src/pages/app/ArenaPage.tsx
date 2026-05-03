@@ -171,6 +171,20 @@ export default function ArenaPage() {
     busRef.current?.send("settings", settings);
   }, [settings, user?.id]);
 
+  // Persist layout to server (debounced) so it follows the user across devices.
+  const lastSavedLayoutRef = useRef<string>("");
+  useEffect(() => {
+    if (!user) return;
+    const layout = settings.layout ?? {};
+    const serialized = JSON.stringify(layout);
+    if (serialized === lastSavedLayoutRef.current) return;
+    const t = window.setTimeout(() => {
+      lastSavedLayoutRef.current = serialized;
+      void saveLayout(user.id, layout);
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [settings.layout, user?.id]);
+
   const url = token ? `${window.location.origin}/overlay/${token}` : "";
   const previewUrl = token ? `${url}${editMode ? "?edit=1" : ""}` : "";
 
