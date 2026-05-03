@@ -30,10 +30,17 @@ Deno.serve(async (req) => {
     }
 
     const uid = profile.id;
-    const [{ data: sub }, { data: trial }, { data: roles }] = await Promise.all([
+    const [{ data: sub }, { data: trial }, { data: roles }, { data: ugs }] = await Promise.all([
       supabase.from("subscriptions").select("status").eq("user_id", uid).maybeSingle(),
       supabase.from("trials").select("ends_at").eq("user_id", uid).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid),
+      supabase
+        .from("user_game_settings")
+        .select(
+          "command_cooldown_seconds,spam_filter_enabled,spam_duplicate_window_seconds,spam_min_message_interval_seconds,blocked_words,blocked_commands,hit_sound,win_sound,hit_sound_url,win_sound_url,layout,theme",
+        )
+        .eq("user_id", uid)
+        .maybeSingle(),
     ]);
     const isAdmin = roles?.some((r) => r.role === "admin") ?? false;
     const status = sub?.status ?? "inactive";
@@ -42,7 +49,14 @@ Deno.serve(async (req) => {
     const has_access = isAdmin || active || trialing;
 
     return new Response(
-      JSON.stringify({ found: true, user_id: uid, has_access, status, trial_ends_at: trial?.ends_at ?? null }),
+      JSON.stringify({
+        found: true,
+        user_id: uid,
+        has_access,
+        status,
+        trial_ends_at: trial?.ends_at ?? null,
+        user_game_settings: ugs ?? null,
+      }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (err) {
