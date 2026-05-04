@@ -14,7 +14,7 @@ import { ControlPanel } from "@/components/arena/ControlPanel";
 import { ManualChatBlock } from "@/components/arena/ManualChatBlock";
 import { createOverlayBus, type OverlayBus } from "@/lib/overlayBus";
 import { Paywall } from "./Paywall";
-import { hydrateSettingsForUser, loadLayoutAndTheme, saveLayout, saveTheme } from "@/lib/gameSettings";
+import { hydrateSettingsForUser, loadLayoutAndTheme, saveForcedMode, saveLayout, saveTheme } from "@/lib/gameSettings";
 import { applyTheme, type ThemeId } from "@/lib/themes";
 
 const DEFAULT_SETTINGS: Settings = {
@@ -76,6 +76,7 @@ export default function ArenaPage() {
       setToken(prof?.overlay_token ?? null);
       const next = { ...hydrated };
       if (lt.layout && Object.keys(lt.layout).length > 0) next.layout = lt.layout;
+      if (lt.forcedMode) next.forcedMode = lt.forcedMode;
       setSettings(next);
       if (lt.theme) {
         applyTheme(lt.theme);
@@ -184,6 +185,19 @@ export default function ArenaPage() {
     }, 500);
     return () => window.clearTimeout(t);
   }, [settings.layout, user?.id]);
+
+  // Persist forced mode to server so it follows the user across devices.
+  const lastSavedModeRef = useRef<string>("");
+  useEffect(() => {
+    if (!user) return;
+    const mode = settings.forcedMode ?? "auto";
+    if (mode === lastSavedModeRef.current) return;
+    const t = window.setTimeout(() => {
+      lastSavedModeRef.current = mode;
+      void saveForcedMode(user.id, mode);
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [settings.forcedMode, user?.id]);
 
   const url = token ? `${window.location.origin}/overlay/${token}` : "";
   const previewUrl = token ? `${url}${editMode ? "?edit=1" : ""}` : "";

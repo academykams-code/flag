@@ -1,7 +1,13 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { LayoutMap, Settings, UserGameSettings } from "@/game/types";
+import type { GameMode, LayoutMap, Settings, UserGameSettings } from "@/game/types";
 import { DEFAULT_USER_GAME_SETTINGS, fromUserGameSettingsRow } from "@/game/userSettings";
 import type { ThemeId } from "@/lib/themes";
+
+export type ForcedMode = GameMode | "auto";
+const VALID_MODES: ForcedMode[] = ["auto", "normal", "lightning", "chaos"];
+function normalizeMode(v: unknown): ForcedMode | null {
+  return VALID_MODES.includes(v as ForcedMode) ? (v as ForcedMode) : null;
+}
 
 export async function loadUserGameSettings(userId: string): Promise<UserGameSettings> {
   const { data } = await supabase
@@ -19,15 +25,16 @@ export async function hydrateSettingsForUser(userId: string, settings: Settings)
 
 export async function loadLayoutAndTheme(
   userId: string,
-): Promise<{ layout: LayoutMap | null; theme: ThemeId | null }> {
+): Promise<{ layout: LayoutMap | null; theme: ThemeId | null; forcedMode: ForcedMode | null }> {
   const { data } = await supabase
     .from("user_game_settings")
-    .select("layout,theme")
+    .select("layout,theme,forced_mode")
     .eq("user_id", userId)
     .maybeSingle();
   return {
     layout: (data?.layout as LayoutMap | undefined) ?? null,
     theme: (data?.theme as ThemeId | undefined) ?? null,
+    forcedMode: normalizeMode((data as any)?.forced_mode),
   };
 }
 
@@ -41,4 +48,10 @@ export async function saveTheme(userId: string, theme: ThemeId) {
   await supabase
     .from("user_game_settings")
     .upsert({ user_id: userId, theme }, { onConflict: "user_id" });
+}
+
+export async function saveForcedMode(userId: string, forcedMode: ForcedMode) {
+  await supabase
+    .from("user_game_settings")
+    .upsert({ user_id: userId, forced_mode: forcedMode } as any, { onConflict: "user_id" });
 }
