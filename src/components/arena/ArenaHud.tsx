@@ -178,22 +178,22 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
           editable={editable}
           onChange={(b) => updateBox("champions", b)}
         >
-          <div className="panel-glass rounded-lg p-2 max-w-[120px]">
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1 mb-1">
-              <Crown size={10} className="text-glow-yellow" /> Hall
+          <div className="panel-glass rounded-lg p-3 max-w-[180px]">
+            <div className="text-sm uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1 mb-1.5">
+              <Crown size={14} className="text-glow-yellow" /> Hall
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {champions.map((c) => (
-                <div key={c.username} className="flex items-center gap-1.5 text-xs">
-                  <Crown size={10} className="text-yellow-400 flex-shrink-0" />
+                <div key={c.username} className="flex items-center gap-2 text-base">
+                  <Crown size={14} className="text-yellow-400 flex-shrink-0" />
                   {c.avatarUrl ? (
                     <img
                       src={c.avatarUrl}
                       alt={c.username}
-                      className="h-4 w-4 rounded-full object-cover flex-shrink-0"
+                      className="h-6 w-6 rounded-full object-cover flex-shrink-0"
                     />
                   ) : (
-                    <div className="h-4 w-4 rounded-full bg-muted flex-shrink-0" />
+                    <div className="h-6 w-6 rounded-full bg-muted flex-shrink-0" />
                   )}
                   <span className="truncate">{c.username}</span>
                 </div>
