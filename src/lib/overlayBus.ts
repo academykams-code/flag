@@ -5,7 +5,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 
-export type BusEvent = "settings" | "command" | "theme" | "chat" | "hello";
+export type BusEvent = "settings" | "command" | "theme" | "chat" | "hello" | "chatStatus";
 
 type SharedBus = {
   channel: RealtimeChannel;
