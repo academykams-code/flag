@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { GameEngine, EngineState } from "@/game/engine";
 import type { Fighter, GameMode, LayoutBox, LayoutId, LayoutMap, Settings } from "@/game/types";
-import { Trophy, Crown, Zap, Sparkles, Timer } from "lucide-react";
+import { Trophy, Crown, Zap, Sparkles, Timer, Radio } from "lucide-react";
 import { ModeEventOverlay } from "./ModeEventOverlay";
 import { FlagImg } from "@/game/flags";
 import { DraggablePanel, DEFAULT_LAYOUT } from "./DraggablePanel";
@@ -11,6 +11,7 @@ interface HudProps {
   settings: Settings;
   editable?: boolean;
   onLayoutChange?: (layout: LayoutMap) => void;
+  chatLive?: boolean;
 }
 
 const MODE_LABELS: Record<GameMode, { label: string; color: string; icon: any }> = {
