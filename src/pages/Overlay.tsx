@@ -64,6 +64,7 @@ export default function Overlay() {
           layout: ugs?.layout ?? null,
           theme: (ugs?.theme as ThemeId) ?? null,
         });
+        setChatLive(!!d.chat_live);
         applyTheme((ugs?.theme as ThemeId) ?? loadTheme());
         if (!d.has_access) return setStatus("denied");
         setStatus("ok");
