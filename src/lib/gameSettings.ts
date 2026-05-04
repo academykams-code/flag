@@ -1,7 +1,13 @@
 import { supabase } from "@/integrations/supabase/client";
-import type { LayoutMap, Settings, UserGameSettings } from "@/game/types";
+import type { GameMode, LayoutMap, Settings, UserGameSettings } from "@/game/types";
 import { DEFAULT_USER_GAME_SETTINGS, fromUserGameSettingsRow } from "@/game/userSettings";
 import type { ThemeId } from "@/lib/themes";
+
+export type ForcedMode = GameMode | "auto";
+const VALID_MODES: ForcedMode[] = ["auto", "normal", "lightning", "chaos"];
+function normalizeMode(v: unknown): ForcedMode | null {
+  return VALID_MODES.includes(v as ForcedMode) ? (v as ForcedMode) : null;
+}
 
 export async function loadUserGameSettings(userId: string): Promise<UserGameSettings> {
   const { data } = await supabase
