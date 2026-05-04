@@ -20,7 +20,7 @@ const MODE_LABELS: Record<GameMode, { label: string; color: string; icon: any }>
   chaos: { label: "CHAOS", color: "hsl(var(--neon-purple))", icon: Sparkles },
 };
 
-export function ArenaHud({ engine, settings, editable = false, onLayoutChange }: HudProps) {
+export function ArenaHud({ engine, settings, editable = false, onLayoutChange, chatLive = false }: HudProps) {
   const [, force] = useState(0);
   const [state, setState] = useState<EngineState>(engine.getState());
   const [mode, setMode] = useState<GameMode>(engine.getMode());
