@@ -160,8 +160,8 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
         editable={editable}
         onChange={(b) => updateBox("commands", b)}
       >
-        <div className="text-[9px] leading-snug text-muted-foreground font-mono opacity-80 px-3 py-2">
-          <div className="uppercase tracking-[0.2em] text-[10px] mb-1 font-display">Commands</div>
+        <div className="text-xs leading-snug text-muted-foreground font-mono opacity-90 px-3 py-2 panel-glass rounded-lg">
+          <div className="uppercase tracking-[0.2em] text-sm mb-1.5 font-display text-foreground">Commands</div>
           <div><span className="text-cyan-400">!boost</span>: +50% speed & damage 5s</div>
           <div><span className="text-purple-400">!shield</span>: immune 4s</div>
           <div><span className="text-green-400">!heal</span>: +30 HP</div>
