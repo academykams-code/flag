@@ -173,7 +173,7 @@ export function speakWinner(username: string) {
   if (muted) return;
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
-    const utter = new SpeechSynthesisUtterance(`${username} wins!`);
+    const utter = new SpeechSynthesisUtterance(`Winner is ${username}`);
     utter.rate = 1;
     utter.pitch = 1.1;
     utter.volume = 1;
