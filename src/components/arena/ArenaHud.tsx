@@ -88,16 +88,16 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
         editable={editable}
         onChange={(b) => updateBox("players", b)}
       >
-        <div className="panel-glass rounded-lg px-3 py-2">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display">
+        <div className="panel-glass rounded-lg px-4 py-3">
+          <div className="text-sm uppercase tracking-widest text-muted-foreground font-display">
             Players
           </div>
-          <div className="font-display text-2xl font-bold text-glow-cyan leading-none">
+          <div className="font-display text-4xl font-bold text-glow-cyan leading-none mt-1">
             {aliveCount}
-            <span className="text-muted-foreground text-base">/{totalCount}</span>
+            <span className="text-muted-foreground text-2xl">/{totalCount}</span>
           </div>
           {queueCount > 0 && (
-            <div className="text-[10px] text-glow-yellow font-display uppercase tracking-wider mt-1">
+            <div className="text-sm text-glow-yellow font-display uppercase tracking-wider mt-1">
               queue +{queueCount}
             </div>
           )}
