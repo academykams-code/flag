@@ -1,1 +1,0 @@
-ALTER TABLE public.user_game_settings ADD COLUMN IF NOT EXISTS ring_bounce_sound_url TEXT;
