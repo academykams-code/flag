@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { GameEngine, EngineState } from "@/game/engine";
 import type { Fighter, GameMode, LayoutBox, LayoutId, LayoutMap, Settings } from "@/game/types";
-import { Trophy, Crown, Zap, Sparkles, Timer } from "lucide-react";
+import { Trophy, Crown, Zap, Sparkles, Timer, Radio } from "lucide-react";
 import { ModeEventOverlay } from "./ModeEventOverlay";
 import { FlagImg } from "@/game/flags";
 import { DraggablePanel, DEFAULT_LAYOUT } from "./DraggablePanel";
@@ -11,6 +11,7 @@ interface HudProps {
   settings: Settings;
   editable?: boolean;
   onLayoutChange?: (layout: LayoutMap) => void;
+  chatLive?: boolean;
 }
 
 const MODE_LABELS: Record<GameMode, { label: string; color: string; icon: any }> = {
@@ -19,7 +20,7 @@ const MODE_LABELS: Record<GameMode, { label: string; color: string; icon: any }>
   chaos: { label: "CHAOS", color: "hsl(var(--neon-purple))", icon: Sparkles },
 };
 
-export function ArenaHud({ engine, settings, editable = false, onLayoutChange }: HudProps) {
+export function ArenaHud({ engine, settings, editable = false, onLayoutChange, chatLive = false }: HudProps) {
   const [, force] = useState(0);
   const [state, setState] = useState<EngineState>(engine.getState());
   const [mode, setMode] = useState<GameMode>(engine.getMode());
@@ -87,16 +88,16 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
         editable={editable}
         onChange={(b) => updateBox("players", b)}
       >
-        <div className="panel-glass rounded-lg px-3 py-2">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display">
+        <div className="panel-glass rounded-lg px-4 py-3">
+          <div className="text-sm uppercase tracking-widest text-muted-foreground font-display">
             Players
           </div>
-          <div className="font-display text-2xl font-bold text-glow-cyan leading-none">
+          <div className="font-display text-4xl font-bold text-glow-cyan leading-none mt-1">
             {aliveCount}
-            <span className="text-muted-foreground text-base">/{totalCount}</span>
+            <span className="text-muted-foreground text-2xl">/{totalCount}</span>
           </div>
           {queueCount > 0 && (
-            <div className="text-[10px] text-glow-yellow font-display uppercase tracking-wider mt-1">
+            <div className="text-sm text-glow-yellow font-display uppercase tracking-wider mt-1">
               queue +{queueCount}
             </div>
           )}
@@ -112,13 +113,13 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
         onChange={(b) => updateBox("mode", b)}
       >
         <div
-          className="panel-glass rounded-lg px-3 py-2 flex items-center gap-2"
+          className="panel-glass rounded-lg px-4 py-3 flex items-center gap-3"
           style={{ boxShadow: `0 0 20px ${MODE_LABELS[mode].color}40` }}
         >
-          <ModeIcon size={18} style={{ color: MODE_LABELS[mode].color }} />
+          <ModeIcon size={26} style={{ color: MODE_LABELS[mode].color }} />
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display">Mode</div>
-            <div className="font-display font-bold text-sm" style={{ color: MODE_LABELS[mode].color }}>
+            <div className="text-sm uppercase tracking-widest text-muted-foreground font-display">Mode</div>
+            <div className="font-display font-bold text-lg" style={{ color: MODE_LABELS[mode].color }}>
               {MODE_LABELS[mode].label}
             </div>
             <ModeSwitchCountdown engine={engine} settings={settings} />
@@ -134,17 +135,17 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
         editable={editable}
         onChange={(b) => updateBox("leaderboard", b)}
       >
-        <div className="panel-glass rounded-lg px-3 py-2 min-w-[120px]">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1">
-            <Trophy size={10} /> First to 3
+        <div className="panel-glass rounded-lg px-4 py-3 min-w-[180px]">
+          <div className="text-sm uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1">
+            <Trophy size={14} /> First to 3
           </div>
-          <div className="space-y-0.5 mt-1">
-            {top.length === 0 && <div className="text-xs text-muted-foreground">—</div>}
+          <div className="space-y-1 mt-2">
+            {top.length === 0 && <div className="text-base text-muted-foreground">—</div>}
             {top.map((f) => (
-              <div key={f.id} className="flex items-center gap-1.5 text-xs">
-                <FlagImg code={f.flag} size={16} />
-                <span className="truncate flex-1 max-w-[80px]">{f.username}</span>
-                <span className="font-display font-bold text-glow-yellow">{f.wins}</span>
+              <div key={f.id} className="flex items-center gap-2 text-base">
+                <FlagImg code={f.flag} size={22} />
+                <span className="truncate flex-1 max-w-[120px]">{f.username}</span>
+                <span className="font-display font-bold text-glow-yellow text-lg">{f.wins}</span>
               </div>
             ))}
           </div>
@@ -159,8 +160,8 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
         editable={editable}
         onChange={(b) => updateBox("commands", b)}
       >
-        <div className="text-[9px] leading-snug text-muted-foreground font-mono opacity-80 px-3 py-2">
-          <div className="uppercase tracking-[0.2em] text-[10px] mb-1 font-display">Commands</div>
+        <div className="text-xs leading-snug text-muted-foreground font-mono opacity-90 px-3 py-2 panel-glass rounded-lg">
+          <div className="uppercase tracking-[0.2em] text-sm mb-1.5 font-display text-foreground">Commands</div>
           <div><span className="text-cyan-400">!boost</span>: +50% speed & damage 5s</div>
           <div><span className="text-purple-400">!shield</span>: immune 4s</div>
           <div><span className="text-green-400">!heal</span>: +30 HP</div>
@@ -177,22 +178,22 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
           editable={editable}
           onChange={(b) => updateBox("champions", b)}
         >
-          <div className="panel-glass rounded-lg p-2 max-w-[120px]">
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1 mb-1">
-              <Crown size={10} className="text-glow-yellow" /> Hall
+          <div className="panel-glass rounded-lg p-3 max-w-[180px]">
+            <div className="text-sm uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1 mb-1.5">
+              <Crown size={14} className="text-glow-yellow" /> Hall
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {champions.map((c) => (
-                <div key={c.username} className="flex items-center gap-1.5 text-xs">
-                  <Crown size={10} className="text-yellow-400 flex-shrink-0" />
+                <div key={c.username} className="flex items-center gap-2 text-base">
+                  <Crown size={14} className="text-yellow-400 flex-shrink-0" />
                   {c.avatarUrl ? (
                     <img
                       src={c.avatarUrl}
                       alt={c.username}
-                      className="h-4 w-4 rounded-full object-cover flex-shrink-0"
+                      className="h-6 w-6 rounded-full object-cover flex-shrink-0"
                     />
                   ) : (
-                    <div className="h-4 w-4 rounded-full bg-muted flex-shrink-0" />
+                    <div className="h-6 w-6 rounded-full bg-muted flex-shrink-0" />
                   )}
                   <span className="truncate">{c.username}</span>
                 </div>
@@ -210,13 +211,13 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
         editable={editable}
         onChange={(b) => updateBox("toasts", b)}
       >
-        <div className="flex flex-col gap-1.5 max-w-[260px]">
+        <div className="flex flex-col gap-2 max-w-[340px]">
           {engine.getToasts().slice(-4).map((t) => (
             <div
               key={t.id}
-              className="panel-glass rounded-md px-2.5 py-1.5 text-xs animate-slide-in font-medium"
+              className="panel-glass rounded-md px-3 py-2 text-sm animate-slide-in font-medium"
               style={{
-                borderLeft: `3px solid ${
+                borderLeft: `4px solid ${
                   t.kind === "join" ? "hsl(var(--neon-cyan))" :
                   t.kind === "winner" ? "hsl(var(--neon-yellow))" :
                   t.kind === "mode" ? "hsl(var(--neon-magenta))" :
@@ -229,6 +230,37 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange }:
           ))}
         </div>
       </DraggablePanel>
+
+      {/* LIVE indicator — appears when at least one chat source is connected */}
+      {chatLive && (
+        <DraggablePanel
+          id="live"
+          box={layout.live ?? {} as LayoutBox}
+          defaults={DEFAULT_LAYOUT.live}
+          editable={editable}
+          onChange={(b) => updateBox("live", b)}
+        >
+          <div
+            className="panel-glass rounded-full px-4 py-2 flex items-center gap-2"
+            style={{
+              boxShadow: "0 0 24px hsl(0 90% 55% / 0.55)",
+              border: "1px solid hsl(0 90% 55% / 0.6)",
+            }}
+          >
+            <span
+              className="inline-block h-3 w-3 rounded-full animate-pulse"
+              style={{ background: "hsl(0 90% 55%)", boxShadow: "0 0 10px hsl(0 90% 55%)" }}
+            />
+            <Radio size={16} style={{ color: "hsl(0 90% 65%)" }} />
+            <span
+              className="font-display font-black text-base uppercase tracking-[0.25em]"
+              style={{ color: "hsl(0 90% 65%)" }}
+            >
+              Live
+            </span>
+          </div>
+        </DraggablePanel>
+      )}
 
       {/* Center overlays + mode events (not draggable - state-driven) */}
       <CenterOverlay engine={engine} state={state} />
@@ -467,10 +499,10 @@ function ModeSwitchCountdown({ engine, settings }: { engine: GameEngine; setting
   const isUrgent = remaining < 10_000;
   return (
     <div
-      className="flex items-center gap-1 mt-0.5 text-[10px] font-display uppercase tracking-wider"
+      className="flex items-center gap-1.5 mt-1 text-sm font-display uppercase tracking-wider"
       style={{ color: isUrgent ? "hsl(var(--destructive))" : "hsl(var(--muted-foreground))" }}
     >
-      <Timer size={10} />
+      <Timer size={14} />
       <span>Switch in</span>
       <span className="font-bold tabular-nums">
         {mm}:{ss.toString().padStart(2, "0")}

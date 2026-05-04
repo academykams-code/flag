@@ -69,6 +69,7 @@ export type LayoutId =
   | "champions"
   | "commands"
   | "toasts"
+  | "live"
   | "arena";
 
 export type LayoutMap = Partial<Record<LayoutId, LayoutBox>>;

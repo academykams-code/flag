@@ -38,6 +38,7 @@ export default function Overlay() {
   const [userId, setUserId] = useState<string | null>(null);
   const [resolved, setResolved] = useState<{ ugs: any; layout: any; theme: ThemeId | null } | null>(null);
   const [engine, setEngine] = useState<GameEngine | null>(null);
+  const [chatLive, setChatLive] = useState(false);
   const busRef = useRef<OverlayBus | null>(null);
   const settingsBcRef = useRef<BroadcastChannel | null>(null);
   const chatChannelRef = useRef<BroadcastChannel | null>(null);
@@ -63,6 +64,7 @@ export default function Overlay() {
           layout: ugs?.layout ?? null,
           theme: (ugs?.theme as ThemeId) ?? null,
         });
+        setChatLive(!!d.chat_live);
         applyTheme((ugs?.theme as ThemeId) ?? loadTheme());
         if (!d.has_access) return setStatus("denied");
         setStatus("ok");
@@ -149,6 +151,9 @@ export default function Overlay() {
     });
     bus.on("theme", (p: any) => {
       if (p?.id) applyTheme(p.id);
+    });
+    bus.on("chatStatus", (p: any) => {
+      if (typeof p?.live === "boolean") setChatLive(p.live);
     });
 
     // Ask the dashboard for current settings (incl. saved layout) so OBS
@@ -237,6 +242,7 @@ export default function Overlay() {
             settings={settings}
             editable={effectiveEditable}
             onLayoutChange={handleLayoutChange}
+            chatLive={chatLive}
           />
         )}
       </ScaledStage>

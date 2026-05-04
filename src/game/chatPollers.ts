@@ -174,10 +174,20 @@ export function getError(source: ChatSourceId): string { return errors[source]; 
 function setStatus(source: ChatSourceId, s: ChatStatus) {
   status[source] = s;
   notify();
+  broadcastChatLive();
 }
 function setError(source: ChatSourceId, e: string) {
   errors[source] = e;
   notify();
+}
+
+let lastBroadcastLive: boolean | null = null;
+function broadcastChatLive() {
+  const live = (Object.keys(status) as ChatSourceId[]).some((k) => status[k] === "live");
+  if (live === lastBroadcastLive) return;
+  lastBroadcastLive = live;
+  ensureBus();
+  bus?.send("chatStatus", { live });
 }
 
 // ---- Overlay bridge ----
