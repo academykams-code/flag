@@ -113,13 +113,13 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
         onChange={(b) => updateBox("mode", b)}
       >
         <div
-          className="panel-glass rounded-lg px-3 py-2 flex items-center gap-2"
+          className="panel-glass rounded-lg px-4 py-3 flex items-center gap-3"
           style={{ boxShadow: `0 0 20px ${MODE_LABELS[mode].color}40` }}
         >
-          <ModeIcon size={18} style={{ color: MODE_LABELS[mode].color }} />
+          <ModeIcon size={26} style={{ color: MODE_LABELS[mode].color }} />
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display">Mode</div>
-            <div className="font-display font-bold text-sm" style={{ color: MODE_LABELS[mode].color }}>
+            <div className="text-sm uppercase tracking-widest text-muted-foreground font-display">Mode</div>
+            <div className="font-display font-bold text-lg" style={{ color: MODE_LABELS[mode].color }}>
               {MODE_LABELS[mode].label}
             </div>
             <ModeSwitchCountdown engine={engine} settings={settings} />
