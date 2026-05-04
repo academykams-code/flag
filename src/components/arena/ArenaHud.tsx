@@ -499,10 +499,10 @@ function ModeSwitchCountdown({ engine, settings }: { engine: GameEngine; setting
   const isUrgent = remaining < 10_000;
   return (
     <div
-      className="flex items-center gap-1 mt-0.5 text-[10px] font-display uppercase tracking-wider"
+      className="flex items-center gap-1.5 mt-1 text-sm font-display uppercase tracking-wider"
       style={{ color: isUrgent ? "hsl(var(--destructive))" : "hsl(var(--muted-foreground))" }}
     >
-      <Timer size={10} />
+      <Timer size={14} />
       <span>Switch in</span>
       <span className="font-bold tabular-nums">
         {mm}:{ss.toString().padStart(2, "0")}
