@@ -135,17 +135,17 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
         editable={editable}
         onChange={(b) => updateBox("leaderboard", b)}
       >
-        <div className="panel-glass rounded-lg px-3 py-2 min-w-[120px]">
-          <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1">
-            <Trophy size={10} /> First to 3
+        <div className="panel-glass rounded-lg px-4 py-3 min-w-[180px]">
+          <div className="text-sm uppercase tracking-widest text-muted-foreground font-display flex items-center gap-1">
+            <Trophy size={14} /> First to 3
           </div>
-          <div className="space-y-0.5 mt-1">
-            {top.length === 0 && <div className="text-xs text-muted-foreground">—</div>}
+          <div className="space-y-1 mt-2">
+            {top.length === 0 && <div className="text-base text-muted-foreground">—</div>}
             {top.map((f) => (
-              <div key={f.id} className="flex items-center gap-1.5 text-xs">
-                <FlagImg code={f.flag} size={16} />
-                <span className="truncate flex-1 max-w-[80px]">{f.username}</span>
-                <span className="font-display font-bold text-glow-yellow">{f.wins}</span>
+              <div key={f.id} className="flex items-center gap-2 text-base">
+                <FlagImg code={f.flag} size={22} />
+                <span className="truncate flex-1 max-w-[120px]">{f.username}</span>
+                <span className="font-display font-bold text-glow-yellow text-lg">{f.wins}</span>
               </div>
             ))}
           </div>
