@@ -76,6 +76,7 @@ export default function ArenaPage() {
       setToken(prof?.overlay_token ?? null);
       const next = { ...hydrated };
       if (lt.layout && Object.keys(lt.layout).length > 0) next.layout = lt.layout;
+      if (lt.forcedMode) next.forcedMode = lt.forcedMode;
       setSettings(next);
       if (lt.theme) {
         applyTheme(lt.theme);
