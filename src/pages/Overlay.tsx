@@ -242,6 +242,7 @@ export default function Overlay() {
             settings={settings}
             editable={effectiveEditable}
             onLayoutChange={handleLayoutChange}
+            chatLive={chatLive}
           />
         )}
       </ScaledStage>
