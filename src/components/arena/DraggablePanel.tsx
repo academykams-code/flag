@@ -220,5 +220,6 @@ export const DEFAULT_LAYOUT = {
   champions: { x: 72, y: 22, scale: 1.6 },
   commands: { x: 1.5, y: 22, scale: 1.6 },
   toasts: { x: 1.5, y: 78, scale: 1.6 },
+  live: { x: 1.5, y: 95, scale: 1.4 },
   arena: { x: 0, y: 0, w: 100, h: 100, scale: 1 },
 };
