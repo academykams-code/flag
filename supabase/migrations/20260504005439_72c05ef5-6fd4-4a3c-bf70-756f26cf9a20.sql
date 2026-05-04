@@ -1,0 +1,1 @@
+ALTER TABLE public.user_game_settings ADD COLUMN IF NOT EXISTS forced_mode text NOT NULL DEFAULT 'auto';

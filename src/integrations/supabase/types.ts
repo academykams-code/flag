@@ -446,6 +446,7 @@ export type Database = {
           blocked_words: string[]
           command_cooldown_seconds: number
           created_at: string
+          forced_mode: string
           hit_sound: string
           hit_sound_url: string | null
           layout: Json
@@ -464,6 +465,7 @@ export type Database = {
           blocked_words?: string[]
           command_cooldown_seconds?: number
           created_at?: string
+          forced_mode?: string
           hit_sound?: string
           hit_sound_url?: string | null
           layout?: Json
@@ -482,6 +484,7 @@ export type Database = {
           blocked_words?: string[]
           command_cooldown_seconds?: number
           created_at?: string
+          forced_mode?: string
           hit_sound?: string
           hit_sound_url?: string | null
           layout?: Json
