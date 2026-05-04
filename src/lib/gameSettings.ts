@@ -25,15 +25,16 @@ export async function hydrateSettingsForUser(userId: string, settings: Settings)
 
 export async function loadLayoutAndTheme(
   userId: string,
-): Promise<{ layout: LayoutMap | null; theme: ThemeId | null }> {
+): Promise<{ layout: LayoutMap | null; theme: ThemeId | null; forcedMode: ForcedMode | null }> {
   const { data } = await supabase
     .from("user_game_settings")
-    .select("layout,theme")
+    .select("layout,theme,forced_mode")
     .eq("user_id", userId)
     .maybeSingle();
   return {
     layout: (data?.layout as LayoutMap | undefined) ?? null,
     theme: (data?.theme as ThemeId | undefined) ?? null,
+    forcedMode: normalizeMode((data as any)?.forced_mode),
   };
 }
 
@@ -47,4 +48,10 @@ export async function saveTheme(userId: string, theme: ThemeId) {
   await supabase
     .from("user_game_settings")
     .upsert({ user_id: userId, theme }, { onConflict: "user_id" });
+}
+
+export async function saveForcedMode(userId: string, forcedMode: ForcedMode) {
+  await supabase
+    .from("user_game_settings")
+    .upsert({ user_id: userId, forced_mode: forcedMode } as any, { onConflict: "user_id" });
 }
