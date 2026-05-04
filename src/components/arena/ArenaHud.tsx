@@ -211,13 +211,13 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
         editable={editable}
         onChange={(b) => updateBox("toasts", b)}
       >
-        <div className="flex flex-col gap-1.5 max-w-[260px]">
+        <div className="flex flex-col gap-2 max-w-[340px]">
           {engine.getToasts().slice(-4).map((t) => (
             <div
               key={t.id}
-              className="panel-glass rounded-md px-2.5 py-1.5 text-xs animate-slide-in font-medium"
+              className="panel-glass rounded-md px-3 py-2 text-sm animate-slide-in font-medium"
               style={{
-                borderLeft: `3px solid ${
+                borderLeft: `4px solid ${
                   t.kind === "join" ? "hsl(var(--neon-cyan))" :
                   t.kind === "winner" ? "hsl(var(--neon-yellow))" :
                   t.kind === "mode" ? "hsl(var(--neon-magenta))" :
@@ -230,6 +230,37 @@ export function ArenaHud({ engine, settings, editable = false, onLayoutChange, c
           ))}
         </div>
       </DraggablePanel>
+
+      {/* LIVE indicator — appears when at least one chat source is connected */}
+      {chatLive && (
+        <DraggablePanel
+          id="live"
+          box={layout.live ?? {} as LayoutBox}
+          defaults={DEFAULT_LAYOUT.live}
+          editable={editable}
+          onChange={(b) => updateBox("live", b)}
+        >
+          <div
+            className="panel-glass rounded-full px-4 py-2 flex items-center gap-2"
+            style={{
+              boxShadow: "0 0 24px hsl(0 90% 55% / 0.55)",
+              border: "1px solid hsl(0 90% 55% / 0.6)",
+            }}
+          >
+            <span
+              className="inline-block h-3 w-3 rounded-full animate-pulse"
+              style={{ background: "hsl(0 90% 55%)", boxShadow: "0 0 10px hsl(0 90% 55%)" }}
+            />
+            <Radio size={16} style={{ color: "hsl(0 90% 65%)" }} />
+            <span
+              className="font-display font-black text-base uppercase tracking-[0.25em]"
+              style={{ color: "hsl(0 90% 65%)" }}
+            >
+              Live
+            </span>
+          </div>
+        </DraggablePanel>
+      )}
 
       {/* Center overlays + mode events (not draggable - state-driven) */}
       <CenterOverlay engine={engine} state={state} />
