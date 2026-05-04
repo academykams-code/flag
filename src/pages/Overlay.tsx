@@ -38,6 +38,7 @@ export default function Overlay() {
   const [userId, setUserId] = useState<string | null>(null);
   const [resolved, setResolved] = useState<{ ugs: any; layout: any; theme: ThemeId | null } | null>(null);
   const [engine, setEngine] = useState<GameEngine | null>(null);
+  const [chatLive, setChatLive] = useState(false);
   const busRef = useRef<OverlayBus | null>(null);
   const settingsBcRef = useRef<BroadcastChannel | null>(null);
   const chatChannelRef = useRef<BroadcastChannel | null>(null);
