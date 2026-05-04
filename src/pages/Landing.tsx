@@ -160,7 +160,7 @@ export default function Landing() {
               {[
                 "Real-time message streaming with sub-second latency",
                 "255 supported flag emojis from every region",
-                "Custom commands: !boost, !shield, !heal, !flag",
+                "Custom commands: boost, shield, heal, flag",
                 "Spam protection and per-viewer cooldowns",
               ].map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm">

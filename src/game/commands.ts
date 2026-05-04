@@ -10,10 +10,10 @@ export function parseCommand(text: string): ParsedCommand | null {
   if (!trimmed.startsWith("!")) return null;
   const lower = trimmed.toLowerCase();
 
-  if (lower.startsWith("!boost")) return { type: "boost" };
-  if (lower.startsWith("!shield")) return { type: "shield" };
-  if (lower.startsWith("!heal")) return { type: "heal" };
-  if (lower.startsWith("!flag")) {
+  if (lower.startsWith("boost")) return { type: "boost" };
+  if (lower.startsWith("shield")) return { type: "shield" };
+  if (lower.startsWith("heal")) return { type: "heal" };
+  if (lower.startsWith("flag")) {
     const arg = trimmed.slice(5).trim();
     return { type: "flag", arg };
   }

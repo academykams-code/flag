@@ -214,12 +214,12 @@ export function DraggablePanel({
 }
 
 export const DEFAULT_LAYOUT = {
-  players: { x: 1.5, y: 1.5, scale: 1.8 },
-  mode: { x: 32, y: 1.5, scale: 1.8 },
-  leaderboard: { x: 70, y: 1.5, scale: 1.8 },
-  champions: { x: 72, y: 22, scale: 1.6 },
-  commands: { x: 1.5, y: 22, scale: 1.6 },
+  players: { x: 1.5, y: 5, scale: 1.8 },
+  mode: { x: 32, y: 5, scale: 1.8 },
+  leaderboard: { x: 70, y: 5, scale: 1.8 },
+  champions: { x: 72, y: 15, scale: 1.6 },
+  commands: { x: 0.1, y: 15, scale: 1.6 },
   toasts: { x: 1.5, y: 78, scale: 1.6 },
-  live: { x: 1.5, y: 95, scale: 1.4 },
+  live: { x: 40, y: 14, scale: 1.4 },
   arena: { x: 0, y: 0, w: 100, h: 100, scale: 1 },
 };

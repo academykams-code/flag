@@ -9,7 +9,7 @@ interface ManualChatProps {
 }
 
 const SAMPLE_USERS = ["Alex", "Maya", "Kenji", "Sofia", "Diego", "Priya", "Jonas", "Lina"];
-const SAMPLE_MSGS = ["hi!", "let's go!", "!boost", "!shield", "!heal", "!flag 🇮🇳", "GG"];
+const SAMPLE_MSGS = ["hi!", "let's go!", "boost", "shield", "heal", "flag 🇮🇳", "GG"];
 
 export function ManualChatPanel({ engine }: ManualChatProps) {
   const [open, setOpen] = useState(true);

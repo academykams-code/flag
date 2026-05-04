@@ -326,10 +326,10 @@ export class GameEngine {
     const lower = trimmed.toLowerCase();
     let cmd: CommandType | null = null;
     let arg: string | undefined;
-    if (lower.startsWith("!boost")) cmd = "boost";
-    else if (lower.startsWith("!shield")) cmd = "shield";
-    else if (lower.startsWith("!heal")) cmd = "heal";
-    else if (lower.startsWith("!flag")) {
+    if (lower.startsWith("boost")) cmd = "boost";
+    else if (lower.startsWith("shield")) cmd = "shield";
+    else if (lower.startsWith("heal")) cmd = "heal";
+    else if (lower.startsWith("flag")) {
       cmd = "flag";
       arg = trimmed.slice(5).trim();
     }
