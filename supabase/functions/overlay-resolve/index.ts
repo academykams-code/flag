@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
     }
 
     const uid = profile.id;
-    const [{ data: sub }, { data: trial }, { data: roles }, { data: ugs }] = await Promise.all([
+    const [{ data: sub }, { data: trial }, { data: roles }, { data: ugs }, { data: chatConn }] = await Promise.all([
       supabase.from("subscriptions").select("status").eq("user_id", uid).maybeSingle(),
       supabase.from("trials").select("ends_at").eq("user_id", uid).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid),
@@ -41,12 +41,18 @@ Deno.serve(async (req) => {
         )
         .eq("user_id", uid)
         .maybeSingle(),
+      supabase
+        .from("user_chat_connections")
+        .select("youtube_active,twitch_active,streamelements_active")
+        .eq("user_id", uid)
+        .maybeSingle(),
     ]);
     const isAdmin = roles?.some((r) => r.role === "admin") ?? false;
     const status = sub?.status ?? "inactive";
     const active = status === "active";
     const trialing = !!trial?.ends_at && new Date(trial.ends_at).getTime() > Date.now() && !active;
     const has_access = isAdmin || active || trialing;
+    const chat_live = !!(chatConn?.youtube_active || chatConn?.twitch_active || chatConn?.streamelements_active);
 
     return new Response(
       JSON.stringify({
@@ -56,6 +62,7 @@ Deno.serve(async (req) => {
         status,
         trial_ends_at: trial?.ends_at ?? null,
         user_game_settings: ugs ?? null,
+        chat_live,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
