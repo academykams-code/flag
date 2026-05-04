@@ -1,1 +1,4 @@
 project_id = "ztvrdsoqxpmzxjwowwuh"
+
+[functions.overlay-resolve]
+verify_jwt = false
