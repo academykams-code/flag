@@ -186,6 +186,19 @@ export default function ArenaPage() {
     return () => window.clearTimeout(t);
   }, [settings.layout, user?.id]);
 
+  // Persist forced mode to server so it follows the user across devices.
+  const lastSavedModeRef = useRef<string>("");
+  useEffect(() => {
+    if (!user) return;
+    const mode = settings.forcedMode ?? "auto";
+    if (mode === lastSavedModeRef.current) return;
+    const t = window.setTimeout(() => {
+      lastSavedModeRef.current = mode;
+      void saveForcedMode(user.id, mode);
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [settings.forcedMode, user?.id]);
+
   const url = token ? `${window.location.origin}/overlay/${token}` : "";
   const previewUrl = token ? `${url}${editMode ? "?edit=1" : ""}` : "";
 
