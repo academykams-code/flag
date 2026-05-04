@@ -152,6 +152,9 @@ export default function Overlay() {
     bus.on("theme", (p: any) => {
       if (p?.id) applyTheme(p.id);
     });
+    bus.on("chatStatus", (p: any) => {
+      if (typeof p?.live === "boolean") setChatLive(p.live);
+    });
 
     // Ask the dashboard for current settings (incl. saved layout) so OBS
     // refreshes always pick up the latest layout instead of falling back to
