@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "remix-of-deploy-buddy",
+  "name": "flagbattle",
   "compatibility_date": "2026-05-03",
   "observability": {
     "enabled": true
