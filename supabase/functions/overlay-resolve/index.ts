@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
       supabase
         .from("user_game_settings")
         .select(
-          "command_cooldown_seconds,spam_filter_enabled,spam_duplicate_window_seconds,spam_min_message_interval_seconds,blocked_words,blocked_commands,hit_sound,win_sound,hit_sound_url,win_sound_url,layout,theme",
+          "command_cooldown_seconds,spam_filter_enabled,spam_duplicate_window_seconds,spam_min_message_interval_seconds,blocked_words,blocked_commands,hit_sound,win_sound,hit_sound_url,win_sound_url,layout,theme,forced_mode",
         )
         .eq("user_id", uid)
         .maybeSingle(),
