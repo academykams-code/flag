@@ -85,6 +85,12 @@ export default function Overlay() {
     }
     const userGameSettings = fromUserGameSettingsRow(resolved?.ugs);
     initial = { ...initial, userGameSettings };
+    // Server-side forced mode wins over localStorage so opening the overlay
+    // in OBS or another browser still respects the saved mode.
+    const serverForced = resolved?.ugs?.forced_mode;
+    if (serverForced === "auto" || serverForced === "normal" || serverForced === "lightning" || serverForced === "chaos") {
+      initial = { ...initial, forcedMode: serverForced };
+    }
     setSettings(initial);
 
     const eng = new GameEngine(initial);
